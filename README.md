@@ -1,3 +1,3 @@
 # Акустическая колонка — 3D-демонстрация
 
-Сайт: https://ВАШ_ЛОГИН.github.io/ИМЯ_РЕПОЗИТОРИЯ/
+Сайт: (https://darthplagos.github.io/speaker-3d-object/)
