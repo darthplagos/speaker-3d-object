@@ -1,19 +1,46 @@
-const viewer = document.getElementById('viewer');
-const rotateButton = document.getElementById('rotate');
-const resetButton = document.getElementById('reset');
 
-// Включение и отключение автовращения
-rotateButton.addEventListener('click', () => {
-  const on = viewer.toggleAttribute('auto-rotate');
-  rotateButton.setAttribute('aria-pressed', on);
-  rotateButton.textContent = on ? 'Выключить вращение' : 'Включить вращение';
-});
+document.addEventListener('DOMContentLoaded', async () => {
+    const viewer = document.getElementById('viewer');
+    const rotateButton = document.getElementById('rotate');
+    const resetButton = document.getElementById('reset');
 
-// Возврат камеры в начальное положение
-resetButton.addEventListener('click', () => {
-  viewer.cameraOrbit = '-25deg 78deg auto';
-  viewer.cameraTarget = 'auto auto auto';
-  viewer.fieldOfView = 'auto';
-  viewer.resetTurntableRotation();
-  viewer.jumpCameraToGoal();
+    if (!viewer || !rotateButton) return;
+
+    // Ждём полной загрузки компонента Model Viewer
+    await customElements.whenDefined('model-viewer');
+
+    // Проверяем начальное состояние вращения
+    let isRotating = viewer.hasAttribute('auto-rotate');
+
+    function updateRotation() {
+        if (isRotating) {
+            viewer.setAttribute('auto-rotate', '');
+            rotateButton.textContent = 'Выключить вращение';
+            rotateButton.setAttribute('aria-pressed', 'true');
+        } else {
+            viewer.removeAttribute('auto-rotate');
+            rotateButton.textContent = 'Включить вращение';
+            rotateButton.setAttribute('aria-pressed', 'false');
+        }
+    }
+
+    // Включение и отключение вращения
+    rotateButton.addEventListener('click', () => {
+        isRotating = !isRotating;
+        updateRotation();
+    });
+
+    // Устанавливаем правильное начальное состояние
+    updateRotation();
+
+    // Возврат камеры в начальное положение
+    if (resetButton) {
+        resetButton.addEventListener('click', () => {
+            viewer.cameraOrbit = '-25deg 78deg auto';
+            viewer.cameraTarget = 'auto auto auto';
+            viewer.fieldOfView = 'auto';
+            viewer.resetTurntableRotation();
+            viewer.jumpCameraToGoal();
+        });
+    }
 });
